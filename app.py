@@ -166,7 +166,7 @@ with tab1:
     st.markdown("<br/>", unsafe_allow_html=True)
     st.markdown("#### 12-Month Wealth Projection")
     # Generate some dummy data for the chart
-    months = pd.date_range(start='1/1/2026', periods=12, freq='M')
+    months = pd.date_range(start='1/1/2026', periods=12, freq='ME')
     wealth_data = pd.DataFrame({
         'Date': months,
         'Projected Wealth (₹)': np.linspace(1250000, 1450000, 12) + np.random.normal(0, 15000, 12)

@@ -1,0 +1,473 @@
+PSB SecureWealth Twin – Team 28
+PSB SecureWealth Twin
+PSB Hackathon Series – 2026 · Suraksha Manthan
+Team 28
+PSB Hackathon Series 2026
+PSB
+Secure
+Wealth Twin
+AI-Powered Wealth Intelligence with
+Zero-Trust Fraud Protection
+Presented by · Team 28
+Prakhar Chandra
+Aman Pal  ·  Anmol Middha  ·  Pratyush Verma
+Aryan Kumar  ·  Tannu
+SURAKSHA MANTHAN
+Punjab & Sind Bank · 2026
+PSB Hackathon Series 2026 · Amity University · Suraksha Manthan
+01 / 12
+The Problem Statement
+Why Wealth Fraud is a Unique Threat
+Team 28
+The Threat Landscape Has Shifted
+Cyber Security & Fraud in Wealth Management · PSBs Problem Domain
+₹1.25L
+Crore lost to cyber fraud in Indian banking (2024)
+67%
+Of fraud via social engineering & OTP misuse
+3x
+Rise in wealth management fraud since UPI boom
+Dual
+Responsibility: Grow wealth AND protect it
+⏳
+Wealth Fraud ≠ Payment Fraud
+Payment fraud is fast and detectable. Wealth fraud is
+slow, coerced, and uses the user's OWN device and legitimate OTPs
+. Traditional rule engines cannot differentiate intent from action.
+🔓
+The Trust Deficit – Blind Blocking
+Existing systems either
+block blindly
+(frustrating legitimate users) or
+allow silently
+(missing coerced transactions). Neither approach evaluates the CONTEXT or behavioral baseline of the action.
+🧩
+The Intent Gap – Passwords Only Prove Identity
+Passwords and OTPs only verify
+who
+is acting — not
+why
+. Scattered financial data across banks, PDFs and silos means no unified picture.
+No personalization = generic, reactive risk assessment.
+🎯
+The Bank's Mandate: SecureWealth Twin
+Punjab & Sind Bank requires a unified AI system that
+grows wealth intelligently
+via a Digital Twin AND
+embeds a mandatory cyber-protection layer
+around every critical wealth action.
+PSB Hackathon Series 2026 · Team 28 · Amity University
+02 / 12
+Our Solution
+A Unified Approach to Wealth
+Team 28
+PSB SecureWealth Twin — Two-Pillar Architecture
+Grow Wealth Intelligently · Protect It Mandatorily
+01
+Digital Wealth Intelligence
+AI-Powered Financial Twin
+📊
+Behavioral Analysis
+Learns spending, saving, income patterns using transaction data & PDFs to build a personalized financial profile
+🎯
+Goal-Based Planning
+Personalized SIP suggestions, tax-saving options, portfolio rebalancing and retirement/education goal tracking
+🤖
+GenAI Recommendations
+Mistral-7b via Snowflake Cortex analyzes structured tables + unstructured financial PDFs for contextual advice
+📈
+Market Intelligence
+Tracks market trends (stocks, FDs, gold, inflation) to give strategic, timely recommendations
+🏠
+Full Net Worth Tracking
+Add property, gold, vehicles, and multi-bank accounts via Account Aggregator for complete financial picture
+02
+Mandatory Protection Layer
+Zero-Trust Cyber Shield
+🛡️
+Wealth Protection Risk Score
+Every critical wealth action evaluated on LOW / MEDIUM / HIGH risk scale before execution
+📱
+Device Trust Check
+Trusted vs. new device detection; new device automatically escalates risk score with proportionate response
+⚡
+Behavioral Baseline Engine
+Amount vs historical pattern, action speed/urgency, OTP retry count, cancel-retry loops all scored in real time
+⚖️
+Proportionate Action
+Allow → Warn + cooling-off delay → Block. Security without complicating UX for legitimate users
+🔍
+Explainable Decisions
+Every block or warning shows the user EXACTLY which signal triggered it — building trust, not fear
+PSB Hackathon Series 2026 · Team 28 · Amity University
+03 / 12
+System Architecture
+How Everything Connects
+Team 28
+End-to-End Data & Decision Flow
+Functional Prototype Architecture
+📱
+User Interface
+Streamlit Demo
+React Native (Prod)
+→
+🧠
+Wealth Twin Engine
+Behavioral Profile
++ Goal Tracker
+→
+🛡️
+Protection Layer
+Risk Scoring Engine
+Decision Threshold
+→
+❄️
+Snowflake Cortex
+AI + Search
++ Analyst
+→
+✅
+Action / Block
+Allow · Warn
+Delay · Block
+🗄️
+Data Layer
+USERS
+table – profile, age, risk appetite
+TRANSACTIONS
+– spending history, categories
+INVESTMENTS
+– SIPs, mutual funds, stocks
+FINANCE_DOCS
+– extracted PDF statements
+Snowflake Stage for unstructured PDF ingestion
+🤖
+AI Intelligence Layer
+Cortex COMPLETE
+(Mistral-7b) – personalized advice generation
+Cortex Search
+– semantic NL queries on financial docs
+Cortex Analyst
+– NL → SQL for structured data
+Behavioral baseline via ML pattern detection
+Sentiment analysis on financial documents
+⚖️
+Decision Engine
+Weighted risk signal aggregation (7 signals)
+Threshold-based: Low (<30) / Medium (30–60) / High (>60)
+Proportionate response: Allow / Warn / Block
+Full audit log for every decision
+Explainability: each signal shown to user
+PSB Hackathon Series 2026 · Team 28 · Amity University
+04 / 12
+Pillar 1: Wealth Intelligence
+Your AI Financial Twin
+Team 28
+Digital Wealth Intelligence Twin — Feature Deep Dive
+Powered by Snowflake Cortex · Mistral-7b · Semantic Search
+💳
+Spending Behavior Analysis
+Cortex Analyst converts NL questions → SQL queries on TRANSACTIONS table. Category-wise breakdown, trend identification, and overspending alerts generated automatically.
+📄
+Financial Document Insights
+PyMuPDF extracts text from user-uploaded PDFs → stored in FINANCE_DOCS → Cortex Search indexes with vector embeddings → semantic NL queries surface hidden insights.
+🎯
+Personalized Goal Planning
+Mistral-7b synthesizes user profile + transactions + PDF insights to generate goal-specific advice: SIP amount for education goal, FD vs equity split for retirement, tax-saving roadmap.
+📈
+Portfolio Recommendations
+Strategic advice incorporating market signals: sell gold when international prices peak, shift to FD when rate cycle turns, rebalance equity during volatility using NL-to-SQL analysis.
+🌐
+Full Net Worth Dashboard
+Single unified view: bank accounts (Account Aggregator API), investments, property, gold, vehicles. Complete digital twin of financial life across all institutions.
+❄️
+Snowflake Cortex Stack
+COMPLETE (Mistral-7b):
+Generates advice, summarizes PDFs, sentiment analysis
+Search:
+Semantic vector search on FINANCE_DOCS with embeddings
+Analyst:
+NL → SQL on structured transaction & investment tables
+Agent (future):
+Autonomous multi-step financial queries
+Sample AI Output
+AI Insight →
+Based on your ₹45K/mo income and ₹18K in dining/entertainment, you are overspending by 40%. I recommend starting a ₹8,000/mo SIP in ELSS to save ₹96K annually in taxes while building your retirement corpus.
+PSB Hackathon Series 2026 · Team 28 · Amity University
+05 / 12
+Pillar 2: Mandatory Protection Layer
+Zero-Trust Cyber Shield
+Team 28
+Wealth Protection Risk Scoring Engine
+7 Behavioral Signals · Weighted Aggregation · Proportionate Response
+📱 Device Trust
+New/untrusted device detected → risk escalated. First login fingerprinted as trusted baseline.
++20 pts
+⏱️ Action Speed
+High-value action <10 seconds after login indicates coercion or scripted attack.
++15 pts
+💰 Amount Anomaly
+Transaction amount >2–3× historical average triggers unusual behavior flag.
++20 pts
+🔑 OTP Patterns
+Multiple OTP retries or first OTP use for large wealth action signals social engineering.
++15 pts
+🆕 New Action Type
+First-time SIP, new fund, or unknown investment type triggers additional review.
++10 pts
+🔄 Retry Loops
+Cancel-retry patterns, repeated clicks, or sudden corrections indicate unusual behavior.
++10 pts
+📊 Behavior Baseline
+Overall consistency check against last 90 days of user behavioral data.
++10 pts
+🧮
+Risk Score Formula
+Score = Σ(signal_weight × trigger)
+Low:  < 30 pts → ✅ Allow
+Medium: 30–60 → ⚠️ Warn + Wait
+High:  > 60 pts → ✖ Block
+✅
+Allow
+Score < 30 · Silent execution · User proceeds normally
+⚠️
+Warn + Cooling-Off
+Score 30–60 · Show specific signal · 30s delay
+✖️
+Block
+Score > 60 · Action prevented · Explains reason
+PSB Hackathon Series 2026 · Team 28 · Amity University
+06 / 12
+Live Functional Prototype
+What We Built in the Hackathon
+Team 28
+Functional Logic Model — Built & Demo Ready
+Python · Streamlit · Snowflake Cortex · Real-Time Risk Engine
+1
+User Financial Profile Setup
+User data ingested into USERS, TRANSACTIONS, INVESTMENTS Snowflake tables. PDFs uploaded to Snowflake stage, parsed by PyMuPDF into FINANCE_DOCS.
+2
+AI Wealth Analysis
+Cortex COMPLETE (Mistral-7b) runs on user data → generates personalized financial advice. Cortex Analyst converts NL → SQL for spending breakdown dashboard.
+3
+Semantic Document Search
+Cortex Search indexed on FINANCE_DOCS. User asks "What were my highest expenses last quarter?" → system retrieves and synthesizes from PDFs semantically.
+4
+Wealth Action Initiated
+User initiates: Start SIP ₹50,000/month. System captures: device flag, timestamp, amount, OTP retry count, action type history. All signals fed to risk engine.
+5
+Real-Time Risk Score Computed
+Weighted signal aggregation runs instantly. Score displayed with breakdown: "Amount 3× your usual → +20pts | New device → +20pts | Total: 65 → HIGH RISK"
+6
+Proportionate Decision Executed
+Demo shows all 3 outcomes live: Allow (green flow), Warn + delay (amber cooling-off screen with reason), Block (red screen with explanation). Full audit log shown.
+⚡
+PROTOTYPE CAPABILITY
+Live Python rule engine with Streamlit UI demonstrating the full Trust Pyramid. Real Snowflake Cortex AI calls. Working behavioral baseline adjustment. Silent execution for low-risk, step-up verification for medium, proportionate blocking for high-risk anomalies.
+PSB Hackathon Series 2026 · Team 28 · Amity University
+07 / 12
+Technology Stack
+Prototype vs Production
+Team 28
+Engineering for Security and Scale
+Built to Grow · Architected for Banks · Zero Compromise on Privacy
+🔬
+TODAY'S PROTOTYPE — Built in Hackathon
+📱
+Frontend
+Streamlit
+Python
+Rapid demo UI focused 100% on logic
+🧠
+AI Layer
+Snowflake Cortex
+Mistral-7b
+COMPLETE + Search + Analyst
+⚖️
+Protection Engine
+Python Rule Engine
+Weighted Scoring
+If-else threshold logic with 7 signals
+🗄️
+Data
+Snowflake
+PyMuPDF
+Structured tables + PDF extraction
+🏗️
+PRODUCTION ARCHITECTURE — What We'd Deploy
+📱
+Frontend
+React Native
+TypeScript
+Native iOS + Android experience
+⚙️
+Backend
+Java Spring Boot
+Apache Kafka
+FastAPI
+Real-time event streaming + microservices
+❄️
+Intelligence
+Snowflake Cortex
+Cortex Agent
+Data stays IN Snowflake — never touches public internet
+🔐
+Security
+Post-Quantum Crypto
+AES-256
+Zero-Trust
+Future-proof encryption layer
+PSB Hackathon Series 2026 · Team 28 · Amity University
+08 / 12
+Why This Architecture?
+Security · Privacy · Scale
+Team 28
+Engineered for Banks · Not Just Startups
+Zero-Trust by Design · Absolute Data Privacy · Compliance First
+🔒
+Zero-Trust by Design
+Security is baked into every transaction flow, never bolted on as afterthought
+Every action — regardless of identity — evaluated against behavioral baseline
+No implicit trust: context verified on every wealth-impacting event
+Microservices allow independent scaling of security checks without UX slowdown
+🏦
+Absolute Data Privacy
+Snowflake Cortex
+runs AI models inside Snowflake — customer financial data NEVER reaches public LLM APIs
+All AI inference happens within the bank's data boundary
+Compliant with RBI data localization and DPDP Act 2023
+No raw PII in model training — anonymized embeddings only
+⚡
+Future-Proof Agility
+Microservices allow seamless integration of Post-Quantum Cryptography layer
+Kafka enables real-time event streaming for instant fraud detection at scale
+Cortex Agent upgrade path: autonomous multi-step wealth queries
+From 100 to 10M users: no infrastructure changes required
+Consideration
+Traditional Approach
+Our SecureWealth Twin
+Data Privacy
+Public cloud LLM APIs — data leaves bank boundary
+Snowflake Cortex — all AI runs in-house, zero external data transfer
+Fraud Detection
+Rule-based: blocks by transaction amount only
+Behavioral baseline: evaluates intent, context, and 7 dynamic signals
+UX Impact
+Blind blocking frustrates legitimate users
+Proportionate: silent for low-risk, graduated warning, targeted blocking
+Explainability
+Black-box: "Transaction declined" — no reason
+Full transparency: each signal shown, user understands exactly why
+PSB Hackathon Series 2026 · Team 28 · Amity University
+09 / 12
+Compliance & Responsible AI
+Built to Banking Standards
+Team 28
+Responsible AI · Regulatory Alignment · Data Ethics
+DPDP Act 2023 · RBI Guidelines · Explainable AI
+📋
+Regulatory Compliance
+Data Localization:
+All data stays within Snowflake — aligned with RBI data residency requirements
+DPDP Act 2023:
+Explicit user consent captured before any data processing
+KYC Awareness:
+System flags KYC requirement before actual investment execution
+"Simulation Only" Mode:
+Prototype clearly marked for demonstration — no real transactions executed
+No Guaranteed Returns:
+All suggestions framed as projections, not promises
+🤖
+Responsible AI Principles
+Explainability First:
+Every AI recommendation shows the data and logic behind it
+No Mysterious Decisions:
+Protection blocks display which specific signal triggered them
+Human Override:
+Users can request manual review — system never acts autonomously on irreversible actions
+Bias Awareness:
+Risk scoring uses behavioral signals only, never demographic attributes
+Consent-Driven:
+Users control which data the AI twin can access and analyze
+🔐
+AES-256 Encryption
+All data in transit and at rest encrypted to banking grade
+📝
+Full Audit Trail
+Every decision logged with timestamp, signals, and outcome
+👁️
+Transparent AI
+Recommendation reasoning always visible to end user
+🤝
+User Consent
+Granular permission control before data access or processing
+PSB Hackathon Series 2026 · Team 28 · Amity University
+10 / 12
+Business Value & Scalability
+Real Impact at Bank Scale
+Team 28
+Impact Metrics · Beneficiaries · Roadmap
+Individual Customers · Businesses · The Bank Itself
+10
+×
+Faster financial analysis vs manual review
+∞
+Scalable: 100 to 10M users, no infra changes
+100
+%
+Financial data stays in-house via Snowflake Cortex
+2-in-1
+Grow wealth + Protect wealth in one unified app
+👥
+Target Beneficiaries
+Young Professionals:
+Guided SIP setup, tax-saving nudges, first investment hand-holding
+Mass-Affluent Families:
+Education/retirement goal planning with scenario simulation
+Senior Citizens:
+Protected from social engineering, coerced large transfers blocked
+SMEs & Business Owners:
+Cash flow analysis, surplus fund management, working capital optimization
+PSB Itself:
+Higher engagement, data-driven cross-selling, safer digital wealth adoption
+🚀
+Future Roadmap
+Phase 1:
+React Native mobile app + Java Spring Boot backend production deployment
+Phase 2:
+Account Aggregator API integration for multi-bank net worth view
+Phase 3:
+Full Cortex Agent for autonomous multi-step wealth queries
+Phase 4:
+Real-time market feeds + Apache Kafka streaming fraud detection
+Phase 5:
+Post-Quantum Cryptography layer + predictive ML spending models
+PSB Hackathon Series 2026 · Team 28 · Amity University
+11 / 12
+Thank You
+PSB SecureWealth Twin · Team 28
+Team 28
+"
+Trust is the Real
+Product.
+"We don't just secure transactions. We secure peace of mind."
+✅
+AI-powered Digital Wealth Twin built & functional
+✅
+7-signal Zero-Trust protection layer implemented
+✅
+Snowflake Cortex: COMPLETE + Search + Analyst
+✅
+Full explainability — users know exactly why
+✅
+Regulatory compliance: DPDP Act + RBI aligned
+✅
+Production architecture designed & documented
+Presented by · Team 28
+Prakhar Chandra
+Aman Pal · Anmol Middha · Pratyush Verma · Aryan Kumar · Tannu
+PSB Hackathon Series 2026 · Amity University · Suraksha Manthan
+12 / 12
+← Prev
+1 / 12
+Next →

@@ -1,0 +1,906 @@
+
+
+====================
+FILE: c:\Users\Lenovo\Downloads\DigitalWealthTwin (1).pptx
+====================
+--- Slide ppt/slides/slide1.xml ---
+SNOWFLAKE CORTEX · FINTECH · AI
+AI-Powered
+
+Digital Wealth
+
+Intelligence Twin
+By : Dr. 
+Ankur
+ 
+Choudhary
+, Accenture 
+Pvt
+ Ltd. 
+--- Slide ppt/slides/slide8.xml ---
+8
+Cortex Analyst
+NL → SQL
+Cortex Analyst is a Snowflake feature that converts plain English business questions into SQL queries automatically — no SQL expertise required.
+⚙️  How It Works
+1.
+User types a business question in plain English
+2.
+Cortex Analyst understands table schema & relationships
+3.
+Generates optimized SQL automatically
+4.
+Returns tabular results with visualization
+💡  Example Query
+"Which category has highest spending?"
+↓  Generated SQL
+SELECT 
+category, SUM(amount) AS total
+
+FROM 
+transactions
+
+GROUP BY 
+category
+
+ORDER BY 
+total DESC;
+--- Slide ppt/slides/slide7.xml ---
+7
+Data Processing Pipeline
+01
+📤
+Upload to Stage
+User PDFs uploaded to Snowflake internal stage using PUT command or UI
+02
+🐍
+Python Extraction
+PyMuPDF / pdfplumber parses PDF text, handles encoding/encryption issues
+03
+❄️
+Load to Snowflake
+Extracted text stored in FINANCE_DOCS table with file_name & content columns
+04
+🤖
+AI Processing
+Cortex COMPLETE runs Mistral-7b on content for advice and summarization
+05
+🔍
+Index for Search
+Cortex Search indexes documents into semantic embeddings for NL queries
+--- Slide ppt/slides/slide6.xml ---
+6
+Data Description
+🗃️  STRUCTURED DATA  (SQL Tables)
+📄  UNSTRUCTURED DATA  (PDFs)
+👤 
+ USERS
+• user_id
+PK · Unique identifier
+• name
+Full name
+• age
+Demographic info
+💳 
+  TRANSACTIONS
+• transaction_id
+PK
+• user_id
+FK
+• date
+Date of spend
+📈 
+  INVESTMENTS
+• investment_id
+PK
+• user_id
+FK
+• type
+Stock / Mutual Fund
+📂 
+   Financial 
+PDFs per user
+▸  Income details & tax summaries
+▸  Monthly spending habits
+▸  Bank statements & balances
+▸  Investment reports
+→ Converted to: FINANCE_DOCS Table
+• "file_name"
+  → Source PDF filename
+
+• "content"
+  → Extracted full text content
+--- Slide ppt/slides/slide5.xml ---
+5
+System Architecture
+Three-layer AI-powered architecture
+🗄️  DATA LAYER
+▸  USERS Table
+▸  TRANSACTIONS Table
+▸  INVESTMENTS Table
+▸  Financial PDFs (Stage)
+🧠  
+ AI 
+LAYER
+▸  Cortex COMPLETE (Mistral-7b)
+▸  Summarization
+▸  Sentiment Analysis
+▸  Financial Advice Generation
+🔍  SEARCH LAYER
+▸  Cortex Search Service
+▸  Semantic Embeddings
+▸  Natural Language Queries
+▸  SEARCH_PREVIEW API
+Data feeds AI → AI enriches Search → Combined = Digital Twin
+--- Slide ppt/slides/slide4.xml ---
+4
+Snowflake 
+Cortex
+❄
+Snowflake
+Cortex
+🗃️
+Structured
+Data
+Tables: Users,
+Transactions, Investments
+📄
+Unstructured
+Data
+Financial PDFs
+via Snowflake Stage
+🤖
+AI
+Insights
+Mistral LLM generates
+personalized advice
+✅  Result: Intelligent Financial Twin with AI-driven advice, document search & real-time insights
+🎯  Goal: Replace manual analysis with scalable AI across structured + unstructured data
+--- Slide ppt/slides/slide3.xml ---
+3
+Problem Statement
+🗂️
+Scattered Data
+Financial data lives in siloed systems — banks, brokerages, PDFs — never unified in one view.
+🧩
+No Personalization
+Generic advisors provide one-size-fits-all advice, ignoring individual behavior and risk profiles.
+📊
+Manual Analysis
+Humans cannot process thousands of transactions and documents at scale or in real time.
+📄
+Unstructured Data Ignored
+Financial PDFs, statements, and reports remain unread — valuable insights go untapped.
+--- Slide ppt/slides/slide2.xml ---
+2
+What is a Digital Wealth Twin?
+Definition
+A Virtual Digital Representation of a user's complete financial life — behaviors, assets, habits, and future potential — powered by AI.
+Components
+💳  
+ Spending 
+Behavior Analysis
+📈  
+ Investment 
+Tracking
+📄  
+ Financial 
+Document Insights
+🤖  
+ AI-Driven 
+Recommendations
+💡
+Intelligent
+AI models analyze your full financial picture
+🔄
+Real-Time
+Updates dynamically as data flows in
+🎯
+Personalized
+Tailored advice per user's risk profile
+--- Slide ppt/slides/slide11.xml ---
+Cortex Search vs Competitors
+Semantic AI
+Vector / Semantic Document Search — Competitive Landscape
+Snowflake
+Cortex Search
+9/10
+STRENGTHS
++ Native Snowflake integration
++ No separate vector DB needed
++ Auto-embedding via LLM
++ NL queries via SEARCH_PREVIEW
++ Works on PDFs & free text
+LIMITATIONS
+- Requires Snowflake platform
+- SEARCH_PREVIEW in preview/beta
+Elastic
+Search (AI)
+7/10
+STRENGTHS
++ Mature & battle-tested
++ BM25 + kNN hybrid search
++ Rich analytics ecosystem
+LIMITATIONS
+- Separate infrastructure to manage
+- Not native to cloud data lake
+- Higher ops complexity
+AWS
+OpenSearch AI
+6/10
+STRENGTHS
++ Integrated with AWS ecosystem
++ Supports vector search
++ Managed service option
+LIMITATIONS
+- Requires separate from data warehouse
+- Not native to analytics workflow
+- Extra cost + config overhead
+Pinecone
+Vector DB
+7/10
+STRENGTHS
++ Purpose-built vector search
++ Ultra-fast similarity search
++ Easy API
+LIMITATIONS
+- Completely separate system
+- Must sync data manually
+- Adds cost + latency hop
+Azure AI
+Search
+7/10
+STRENGTHS
++ Deep Microsoft integration
++ Hybrid keyword + semantic
++ Cognitive skills pipeline
+LIMITATIONS
+- Locked to Azure stack
+- Setup complexity
+- Not a data warehouse feature
+Verdict:  Cortex Search eliminates the need for a separate vector DB — embeddings, indexing & NL search all within your existing Snowflake data platform.
+--- Slide ppt/slides/slide18.xml ---
+CONCLUSION
+Built an
+
+AI-Powered Financial
+Intelligence System
+✅  Unified structured + unstructured financial data
+✅  
+Snowflake 
+Cortex for insights
+✅  Implemented semantic document search
+✅  Simulated full Cortex Agent behavior
+"Snowflake Cortex transforms raw financial data into intelligent insights, enabling a true Digital Wealth Intelligence Twin."
+--- Slide ppt/slides/slide10.xml ---
+9
+Cortex Search
+Semantic AI
+Cortex Search is an AI-powered semantic search engine that understands meaning, not just keywords. It searches unstructured documents using vector embeddings.
+❌ Keyword Search
+✗  Exact word match only
+✗  Misses synonyms and context
+✗  Returns irrelevant results
+✗  Breaks on spelling variation
+✅ Semantic Search (Cortex)
+✓  Understands meaning & intent
+✓  Finds conceptually related docs
+✓  Returns contextually accurate results
+✓  Works with natural language
+📦  Implementation & Query Example
+-- Create Cortex Search Service
+
+CREATE CORTEX SEARCH SERVICE 
+finance_search ON content FROM FINANCE_DOCS;
+
+
+-- Query with Natural Language
+
+SELECT 
+PARSE_JSON(SNOWFLAKE.CORTEX.
+SEARCH_PREVIEW
+('finance_search', 
+'{"query":"users with low savings"}'
+));
+--- Slide ppt/slides/slide12.xml ---
+10
+Cortex Agent
+AI Orchestration
+Cortex Agent is a fully autonomous AI system that combines Analyst, Search & LLM reasoning to answer complex multi-step financial questions end-to-end.
+How a Cortex Agent Works:
+❓
+User Query
+"Where should I invest more?"
+📊
+Cortex Analyst
+Queries structured tables for spending/investment data
+🔍
+Cortex Search
+Retrieves insights from financial PDF documents
+🧠
+LLM (Mistral)
+Synthesizes all data into personalized advice
+💬
+Final Answer
+Intelligent, complete financial recommendation
+--- Slide ppt/slides/slide13.xml ---
+11
+AI Capabilities: Mistral-7b Model
+🔥 mistral-7b
+▸  Parameters: 7 Billion
+▸  Fast inference speed
+▸  Low resource usage
+▸  High accuracy on finance tasks
+▸  Available via Snowflake Cortex
+▸  No API key needed
+📋  Summarization
+Condenses long PDF financial reports into concise, actionable summaries for quick review.
+😊  Sentiment Analysis
+Detects positive/negative sentiment in financial documents to gauge user's financial health.
+💡  Advice Generation
+Generates personalized investment and savings recommendations based on user profile + data.
+--- Slide ppt/slides/slide9.xml ---
+Cortex Analyst vs Competitors
+NL to SQL
+Natural Language to SQL Query Generation — Competitive Landscape
+FEATURE
+Snowflake
+Cortex Analyst
+Google BigQuery
+ML / Looker
+Microsoft
+Fabric Copilot
+AWS
+Athena AI
+Natural Language
+Query Support
+WINNER
+Full NL to SQL
+PARTIAL
+Partial (Looker AI)
+PARTIAL
+Copilot SQL Assist
+LIMITED
+Limited / Manual
+Schema
+Awareness
+WINNER
+Auto-detects tables
+& relationships
+PARTIAL
+Requires LookML
+model setup
+PARTIAL
+Power BI semantic
+model needed
+LIMITED
+Manual schema
+configuration
+Platform
+Integration
+WINNER
+Native Snowflake
+— zero config
+PARTIAL
+GCP ecosystem
+only
+PARTIAL
+Microsoft stack
+only
+LIMITED
+AWS ecosystem
+only
+Unstructured +
+Structured Combo
+WINNER
+Yes — with Cortex
+Search + COMPLETE
+PARTIAL
+Vertex AI separate
+product
+PARTIAL
+Partial via
+Copilot
+LIMITED
+Separate Bedrock
+call needed
+Verdict:  Cortex Analyst wins for teams already on Snowflake — zero config, native NL-to-SQL, and seamless integration with Search + AI in one platform.
+--- Slide ppt/slides/slide14.xml ---
+12
+Key SQL & Cortex Queries
+AI Financial Advice (Cortex COMPLETE)
+SELECT "file_name",
+  SNOWFLAKE.CORTEX.COMPLETE(
+    'mistral-7b',
+    'Give personalized financial advice: ' || "content"
+  ) AS advice
+FROM FINANCE_DOCS;
+Semantic Document Search (Cortex Search)
+SELECT PARSE_JSON(
+  SNOWFLAKE.CORTEX.SEARCH_PREVIEW(
+    'finance_search',
+    '{"query":"high spending users"}'
+  )
+);
+Spending Analysis (Cortex Analyst)
+SELECT category,
+  SUM(amount) AS total_spent,
+  COUNT(*) AS transactions
+FROM transactions
+GROUP BY category
+ORDER BY total_spent DESC;
+--- Slide ppt/slides/slide16.xml ---
+16
+Benefits & Business Value
+10x
+Faster Analysis
+⚡  Faster Decisions
+AI reduces analysis time from hours to seconds, enabling real-time financial decision making.
+100%
+Personalized
+🎯  
+ Personalized 
+Advice
+Risk-profile-aware recommendations tailored to each user's income, spending, and goals.
+∞
+Scalable
+📈  
+  Scalable 
+AI System
+Snowflake Cortex scales from 100 to 10M users with no infrastructure changes needed.
+2-in-1
+Data Types
+🔗  Unified Data View
+Handles both structured tables and unstructured PDFs in a single cohesive AI system.
+--- Slide ppt/slides/slide17.xml ---
+17
+Industry Relevance & Future Scope
+🏦  Real-World Applications Today
+💳
+Fintech Apps
+Budgeting assistants, expense trackers
+🏦
+Wealth Management
+Robo-advisors, portfolio optimization
+🤖
+AI Assistants
+Personal finance bots, bank chatbots
+📊
+Insurance
+Risk scoring, claims intelligence
+🚀  Future Roadmap
+📡  Real-Time Integration
+Live market feeds, instant transaction sync via Snowflake streaming
+🤖  Full Cortex Agent
+Upgrade to Enterprise for production-grade autonomous agent deployment
+📱  Mobile App
+React Native frontend connected to Snowflake Cortex API endpoints
+🔮  Predictive Analytics
+Forecast spending trends, investment returns using time-series ML models
+--- Slide ppt/slides/slide15.xml ---
+13
+Live Demo Flow
+Step-by-step walkthrough of the complete system
+1
+📤  Upload Documents
+Upload user financial PDFs to Snowflake internal stage using PUT or UI
+2
+🐍  Python Extraction
+Run Python script to extract text from PDFs into FINANCE_DOCS table
+3
+❄️  Store in Snowflake
+Validate data in structured tables (USERS, TRANSACTIONS, INVESTMENTS)
+4
+🤖  Run AI Queries
+Execute CORTEX.COMPLETE with Mistral-7b for financial insights & advice
+5
+🔍  Cortex Search
+Demonstrate semantic search with SEARCH_PREVIEW on document corpus
+6
+🎯  Agent Simulation
+Combine Analyst + Search + AI to simulate end-to-end Cortex Agent
+
+====================
+FILE: c:\Users\Lenovo\Downloads\Hackathon.pptx
+====================
+--- Slide ppt/slides/slide1.xml ---
+PSB Hackathon Series-2026
+Suraksha
+ 
+Manthan
+--- Slide ppt/slides/slide7.xml ---
+Suggested 3-tier System Architecture & Tech Stack
+S
+uggested Open-source tech stacks
+, but not limited to these
+.
+Frontend
+Web App:
+ React, Angular, or Vue.js
+Mobile App:
+ Flutter or React Native
+UI Tools:
+ Bootstrap or Tailwind CSS for quick, responsive 
+design
+Backend
+Frameworks:
+ Spring Boot, Node.js (Express), or Python FastAPI
+Use 
+RESTful 
+APIs
+ 
+and 
+open-source logging tools 
+like Log4j, Logback
+,  and monitoring
+ tools like Prometheus, Grafana
+.
+Database
+Relational:
+ MySQL, MariaDB, or PostgreSQL
+NoSQL:
+ MongoDB
+Can use 
+Redis
+ for caching 
+Deployment
+Docker for consistent deployment
+--- Slide ppt/slides/slide6.xml ---
+What can be ‘The Solution’
+Think of it as a 
+Secure Financial Buddy 
+of a User.
+The application should
+:
+Track spending 
+habits, 
+savings & investments
+Suggest 
+personalized 
+financial improvements and budgeting 
+tips
+Detect 
+suspicious or risky 
+financial actions in real-time
+Advanced Protection 
+Features like:
+Device Check:
+ Detect logins from new or unrecognized devices
+SIM Binding:
+ Link the user’s account to a verified SIM card to prevent misuse from cloned or swapped SIMs
+IMEI Integration (or Device 
+Fingerprinting or UUID):
+ 
+Identify the user’s registered device through IMEI or alternative secure device identifiers
+Behavior Check:
+ Compare ongoing transactions with past user behavior to flag anomalies
+OTP Misuse Detection:
+ Identify multiple OTP requests or unusual activity patterns
+Cooling 
+Period:
+ Introduce a short delay for high-risk transactions to allow user verification and prevent 
+fraud
+Objective:
+To 
+proactively alert, guide, and safeguard users
+—ensuring secure, 
+informed digital 
+financial actions
+.
+--- Slide ppt/slides/slide5.xml ---
+The Problem
+Example of a Recent Fraud Case 
+A person in Chandigarh received a fake WhatsApp message about a traffic e-
+challan
+. 
+The message contained a malicious app link pretending to be official. 
+After installing it, fraudsters gained access to the phone. 
+Soon multiple OTP messages started arriving, and the attackers used them to make purchases. 
+The victim lost more than ₹5.5 lakh from credit cards before the fraud was detected
+. 
+￼ 
+Lesson 
+Even normal actions like clicking a 
+link 
+or sharing OTP can lead to large financial losses. 
+Banks are in need of smart 
+systems that 
+can detect fraudulent 
+actions before money is lost.
+--- Slide ppt/slides/slide4.xml ---
+Problem
+Banks today face a dual responsibility:
+To help 
+customers perform digital banking transactions safely and efficiently
+To protect 
+customers from the menace of Cyber 
+Crime
+Examples of 
+risks like:
+OTP fraud and unauthorized transactions
+Fraudulent or risky investment schemes
+Impersonation and social engineering attacks
+Suspicious beneficiary additions or fund diversions
+Hacking or compromise of mobile devices
+Installation of malicious or unintended apps
+Phishing
+:
+ Fake emails or messages posing as banks 
+	
+to 
+steal data
+Smishing:
+ Fraudulent SMS with malicious links
+Vishing:
+ Calls from imposters posing as bank officials to extract OTPs or passwords
+--- Slide ppt/slides/slide3.xml ---
+Why to participate in PSB Hackathon 
+2026? 
+Hackathon is a 
+great 
+opportunity 
+for students to learn and grow. 
+Career Benefits: 
+Opportunity to showcase prototype at 
+the 
+Global 
+Fintech 
+Fest 2026 (GFF-2026)
+Students can showcase their work as highlight in their resume
+Work on real-world problems from the banking industry 
+Apply AI, cyber-security, APIs, and modern technologies 
+Exciting Rewards: 
+Prizes worth up to ₹12 Lakhs 
+(Total 
+prize pool)
+Certificate of Merit for top teams 
+Participation Certificate for all participants 
+This Hackathon is not just a competition — 
+It’s 
+a chance to showcase your innovation at a national level
+.
+--- Slide ppt/slides/slide2.xml ---
+About the 
+PSB Hackathon
+A 
+Hackathon
+ is a collaborative-innovation event where participants ideate, design, and develop technology-driven solutions to real-world challenges within a defined timeframe
+.
+PSB Hackathon Series is an 
+Initiative by 
+Department of Financial 
+Services 
+(DFS
+), GOI 
+and 
+Indian Bank Association (IBA
+) 
+for all the
+ 12 
+Public Sector 
+Banks.
+This 
+marks the 
+2nd iteration of the PSB 
+Hackathon.
+PSB 
+Hackathon 2025 
+was 
+conducted 
+with 
+IK Gujaral Punjab Technical University (
+IKGPTU)
+Leading 
+Product of PSB Hackathon 2025:
+	
+RupeeBee
+ 
+– A Financial and Cyber-Security Awareness Application empowering 
+			citizens 
+with safe digital banking practices.
+--- Slide ppt/slides/slide13.xml ---
+Use a Free Code Repository (
+GitHub/
+GitLab
+)
+Create a 
+code 
+repository and store 
+the 
+project code there
+.
+Examples of platforms: 
+GitHub – most widely used platform for hosting code repositories. 
+GitLab – similar to 
+GitHub
+. 
+Bitbucket – repository 
+platform.
+Benefits of Using a Repository 
+Version Control – track all code changes easily 
+Team Collaboration – multiple team members can work together 
+Backup of Code – code remains safe online 
+Portfolio for Resume – recruiters can see your project
+--- Slide ppt/slides/slide8.xml ---
+Mock 
+APIs
+In real financial systems, services are communicated through API’s:
+Retail & Corporate Banking Systems
+Investment 
+Platforms
+Market Data (NSE/BSE)
+News 
+feeds
+Free Market / News APIs 
+Free 
+APIs to simulate real-world intelligence.
+Example
+: 
+GET https://newsapi.org/v2/everything?q=stock-market
+You can not access bank APIs, so you should create dummy APIs.
+Example tools:
+Postman mock server
+JSON Server.
+Mockoon 
+Spring Boot mock endpoints
+--- Slide ppt/slides/slide14.xml ---
+Tips 
+for Students
+Important tips 
+:
+Keep solution simple
+Focus on clear architecture
+Build working demo
+Show AI + Security features
+Explain how it can be adopted & scaled in Banking
+Judges 
+always prefer
+:
+Unique & Innovative 
+ideas
+Clean UI
+Clear 
+explanation
+			
+	
+--- Slide ppt/slides/slide12.xml ---
+Security Tips (continued)
+Social 
+Engineering & Coercion 
+Detection
+: Detects 
+manipulation or coercion attempts by 
+analyzing-
+Active voice call during a transaction
+Unusual speed, retries, or urgency in user actions
+Frequent app switching or copy-paste behavior
+    System 
+can trigger alerts, delay transactions, or prompt additional verification
+Optional: Crypto‑Agile Communication Framework
+Focuses on 
+future‑ready, adaptable security architecture
+Introduces 
+a 
+Crypto‑Agility Layer
+ between communicating components
+Allows 
+configuration‑based switching
+ between classical and post‑quantum cryptography
+Applies to all communication channels, e.g.
+Mobile app ↔ Backend
+Backend ↔ Backend services
+Encourages 
+design for choice and migration
+, not 
+replacement
+--- Slide ppt/slides/slide15.xml ---
+THANK YOU
+!
+For queries, you can reach out to us at 
+- 
+hackathon@psb.bank.in
+--- Slide ppt/slides/slide11.xml ---
+Security 
+Tips
+Core 
+Security 
+Features like:
+Data Encryption:
+ Encrypt sensitive data at rest and in transit using secure algorithms (e.g., AES, TLS
+).
+Secure APIs:
+ Implement authentication, authorization, and input validation for all API endpoints
+.
+Geolocation 
+mismatch
+ between device and registered 
+region
+OTP Trust + SIM–Device (IMEI) 
+Binding
+: OTP 
+is accepted only 
+if -
+	OTP 
+is correct
+	SIM 
+matches the registered SIM
+	IMEI 
+matches the registered 
+device
+Prevents 
+OTP misuse from cloned SIMs or unauthorized 
+devices
+Device Risk 
+Monitoring: 
+ 
+A 
+background service runs on the mobile OS to continuously 
+monitor -
+Rooting or jailbreak attempts
+Malware presence or screen-sharing activity
+Accessibility service abuse
+Network anomalies or proxy 
+usage
+--- Slide ppt/slides/slide9.xml ---
+You can 
+create dummy 
+data
+.
+Customer Data:  
+customer_id | name | mobile | 
+email 
+| dob | pan_number
+Account:  
+account_id | customer_id | account_type | balance | branch_code | account_status | last_updated
+Transaction 
+Data: 
+txn_id | account_id | date | amount | txn_type
+Investment Data:
+investment_id |customer_id |type | instrument_name |units| current_price | purchase_price | date
+ITR: 
+itr_id | customer_id | financial_year | declared_income | tax_paid | deductions | refund_amount
+Market Data: 
+symbol | company_name | sector | current_price | day_high | day_low 
+Mock Banking System data 
+--- Slide ppt/slides/slide10.xml ---
+Usage of AI 
+Tools
+AI tools like:
+Use 
+open and accessible AI APIs
+ for 
+integration 
+and experimentation
+Popular platforms include 
+OpenAI
+, 
+Hugging Face
+, 
+Google Gemini API
+, and 
+Sarvam AI
+Combine 
+pre-trained models
+ with your own data for contextual 
+insights
+AI Use Cases 
+like:
+Spending analysis:
+ Categorize and visualize 
+	
+customer 
+transactions for insights
+Fraud 
+pattern detection:
+ Identify anomalies or suspicious 
+ 
+       activities 
+using AI models
+Cyber 
+threat detection:
+ Monitor network and transaction patterns to identify potential intrusions or malware activity
+Phishing and scam detection:
+ Use NLP models to flag suspicious emails, messages, or links targeting customers
+Focus on clarity, 
+explain-ability, 
+and measurable outcomes when showcasing AI-driven features.

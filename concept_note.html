@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureWealth Twin - Concept Note</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green: #00723F;
+            --green-dark: #005a31;
+            --green-light: #00a35a;
+            --gold: #F59E0B;
+            --gold-light: #FCD34D;
+            --gold-dark: #D97706;
+            --white: #ffffff;
+            --off-white: #f8faf9;
+            --text-dark: #0d2818;
+            --text-mid: #1a4429;
+            --text-light: #4a7c5f;
+        }
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #e8ecea;
+            color: var(--text-dark);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            margin: 0;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: var(--white);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #dce4e0;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(145deg, #001a0b 0%, #002d14 40%, var(--green) 100%);
+            color: var(--white);
+            padding: 70px 60px;
+            position: relative;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 400px; height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(245,158,11,0.12) 0%, transparent 70%);
+            right: -50px; top: -50px;
+        }
+        .eyebrow {
+            display: inline-block;
+            background: rgba(245,158,11,0.15);
+            border: 1px solid rgba(245,158,11,0.4);
+            color: var(--gold-light);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+        }
+        .hero h1 {
+            font-size: 58px;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 15px;
+        }
+        .hero h1 span {
+            color: var(--gold);
+        }
+        .hero p {
+            font-size: 19px;
+            font-weight: 300;
+            color: rgba(255,255,255,0.85);
+            max-width: 650px;
+            margin-bottom: 35px;
+        }
+        .team-box {
+            background: rgba(255,255,255,0.06);
+            border-left: 3px solid var(--gold);
+            padding: 16px 24px;
+            border-radius: 4px;
+            display: inline-block;
+            backdrop-filter: blur(5px);
+        }
+        .team-box h4 {
+            color: var(--gold);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 6px;
+        }
+        .team-box p {
+            margin: 0;
+            font-size: 14px;
+            color: rgba(255,255,255,0.9);
+        }
+        
+        /* Sections */
+        .section {
+            padding: 50px 60px;
+            border-bottom: 1px solid #f0f4f2;
+        }
+        .section:nth-child(even) {
+            background: var(--off-white);
+        }
+        .section-title {
+            font-size: 32px;
+            color: var(--green-dark);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .section-title::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 32px;
+            background: var(--gold);
+            border-radius: 4px;
+        }
+        .lead-text {
+            font-size: 16px;
+            color: var(--text-mid);
+            margin-bottom: 30px;
+            max-width: 850px;
+        }
+        
+        /* Two Pillar Grid */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        .pillar-card {
+            background: var(--white);
+            border: 1px solid #e5ede9;
+            border-radius: 12px;
+            padding: 30px;
+            border-top: 5px solid var(--green);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .pillar-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,114,63,0.1);
+        }
+        .pillar-card.gold-top {
+            border-top-color: var(--gold);
+        }
+        .pillar-card h3 {
+            font-size: 22px;
+            color: var(--green-dark);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .icon-circle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(0,114,63,0.1);
+            color: var(--green);
+            border-radius: 50%;
+            font-size: 20px;
+        }
+        .gold-top .icon-circle {
+            background: rgba(245,158,11,0.15);
+            color: var(--gold-dark);
+        }
+        .pillar-card ul {
+            padding-left: 20px;
+            color: var(--text-mid);
+            font-size: 15px;
+            margin: 0;
+        }
+        .pillar-card ul li {
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+        .pillar-card ul li::marker {
+            color: var(--gold);
+        }
+        
+        /* Table */
+        .tech-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            border: 1px solid #e5ede9;
+        }
+        .tech-table th, .tech-table td {
+            padding: 18px 20px;
+            text-align: left;
+            border-bottom: 1px solid #f0f4f2;
+        }
+        .tech-table th {
+            background: var(--green);
+            color: var(--white);
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+        .tech-table tr:last-child td {
+            border-bottom: none;
+        }
+        .tech-table td strong {
+            color: var(--green-dark);
+            font-size: 16px;
+            display: block;
+            margin-bottom: 4px;
+        }
+        .tech-table td p {
+            margin: 0;
+            font-size: 14px;
+            color: var(--text-light);
+        }
+        
+        /* Badges */
+        .badge {
+            display: inline-block;
+            background: rgba(0,114,63,0.1);
+            border: 1px solid rgba(0,114,63,0.2);
+            color: var(--green);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin: 4px 4px 0 0;
+        }
+        .badge.gold {
+            background: rgba(245,158,11,0.15);
+            border-color: rgba(245,158,11,0.3);
+            color: var(--gold-dark);
+        }
+        
+        /* Metrics */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .metric-box {
+            background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
+            color: var(--white);
+            border-radius: 12px;
+            padding: 30px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,114,63,0.2);
+        }
+        .metric-box::before {
+            content: '';
+            position: absolute;
+            width: 100px; height: 100px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            right: -20px; bottom: -20px;
+        }
+        .metric-box h2 {
+            font-size: 42px;
+            color: var(--gold-light);
+            margin-bottom: 8px;
+            line-height: 1;
+        }
+        .metric-box p {
+            margin: 0;
+            font-size: 13px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: rgba(255,255,255,0.9);
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--green-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 40px;
+        }
+        .footer h3 {
+            color: var(--gold);
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        .footer p {
+            opacity: 0.8;
+            font-size: 15px;
+            margin: 0;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Hero Section -->
+    <div class="hero">
+        <span class="eyebrow">Hackathon Series 2026 · Suraksha Manthan</span>
+        <h1><span class="accent">Secure</span>Wealth Twin</h1>
+        <p>A unified AI-powered digital banking platform that intelligently grows customer wealth while embedding a mandatory, Zero-Trust cyber-protection layer around every critical transaction.</p>
+        <div class="team-box">
+            <h4>Presented By · Team 28</h4>
+            <p><strong>Prakhar Chandra</strong> · Aman Pal · Anmol Middha · Pratyush Verma · Aryan Kumar · Tannu</p>
+        </div>
+    </div>
+
+    <!-- Executive Summary -->
+    <div class="section">
+        <h2 class="section-title">The Vision</h2>
+        <p class="lead-text">
+            The threat landscape has shifted. While payment fraud is fast and detectable, wealth fraud is a slow, coerced threat executed on the user’s own device using legitimate OTPs. Existing rule-based engines lack context, resulting in binary choices: block blindly and frustrate legitimate users, or allow silently and miss social engineering attacks.
+        </p>
+        <p class="lead-text">
+            <strong>SecureWealth Twin</strong> solves this dual responsibility. It goes beyond generic banking apps by merging proactive financial growth with contextual, behavioral security. We are not just securing transactions; we are securing peace of mind.
+        </p>
+    </div>
+
+    <!-- Two Pillars -->
+    <div class="section">
+        <h2 class="section-title">The Two-Pillar Architecture</h2>
+        <div class="grid-2">
+            <!-- Pillar 1 -->
+            <div class="pillar-card">
+                <h3><span class="icon-circle">📈</span> Digital Wealth Intelligence</h3>
+                <p style="font-size: 14px; color: var(--text-light); margin-bottom: 15px;">An AI-Powered Financial Twin for every user.</p>
+                <ul>
+                    <li><strong>Behavioral & Net Worth Analysis:</strong> Consolidates multi-bank accounts (via Account Aggregator), property, and investments into a single unified dashboard.</li>
+                    <li><strong>GenAI Recommendations:</strong> Synthesizes user profiles and financial PDFs to generate personalized, goal-based advice (e.g., SIP strategies, tax-saving roadmaps).</li>
+                    <li><strong>Market Intelligence:</strong> Analyzes macroeconomic trends to provide timely, strategic portfolio rebalancing suggestions.</li>
+                </ul>
+            </div>
+            
+            <!-- Pillar 2 -->
+            <div class="pillar-card gold-top">
+                <h3><span class="icon-circle">🛡️</span> Mandatory Protection Layer</h3>
+                <p style="font-size: 14px; color: var(--text-light); margin-bottom: 15px;">A Zero-Trust Cyber Shield around critical actions.</p>
+                <ul>
+                    <li><strong>Real-Time Risk Scoring:</strong> Evaluates 7 dynamic behavioral signals (Device Trust, Action Speed, Amount Anomaly, OTP Patterns) instantly.</li>
+                    <li><strong>Proportionate Response:</strong> Calculates risk to dictate action: Silent Allow (Low), Warn + Cooling-off delay (Medium), or Block (High).</li>
+                    <li><strong>Transparent Explainability:</strong> Abandons the "black box". Users are shown exactly <em>why</em> an action was delayed, building trust, not fear.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tech Stack -->
+    <div class="section">
+        <h2 class="section-title">Production Tech Stack</h2>
+        <p class="lead-text">Architected for bank-grade scale, absolute data privacy, and future-proof agility. Data never touches public internet APIs.</p>
+        
+        <table class="tech-table">
+            <tr>
+                <th width="25%">Layer</th>
+                <th width="35%">Technologies</th>
+                <th width="40%">Strategic Advantage</th>
+            </tr>
+            <tr>
+                <td><strong>Frontend</strong><p>Mobile-First Experience</p></td>
+                <td>
+                    <span class="badge">React Native</span>
+                    <span class="badge">TypeScript</span>
+                </td>
+                <td>Delivers a seamless native iOS and Android experience with clean, intuitive dashboards.</td>
+            </tr>
+            <tr>
+                <td><strong>Backend</strong><p>Event-Driven Microservices</p></td>
+                <td>
+                    <span class="badge">Java Spring Boot</span>
+                    <span class="badge">Apache Kafka</span>
+                    <span class="badge">FastAPI</span>
+                </td>
+                <td>Real-time event streaming via Kafka allows instant behavioral baseline generation and fraud detection at massive scale.</td>
+            </tr>
+            <tr>
+                <td><strong>Intelligence</strong><p>In-House AI Processing</p></td>
+                <td>
+                    <span class="badge gold">Snowflake Cortex</span>
+                    <span class="badge gold">Mistral-7b</span>
+                </td>
+                <td>Absolute data privacy. All AI inference runs <em>inside</em> the bank's data boundary. Compliant with DPDP Act 2023.</td>
+            </tr>
+            <tr>
+                <td><strong>Security</strong><p>Zero-Trust Compliance</p></td>
+                <td>
+                    <span class="badge">AES-256</span>
+                    <span class="badge">Post-Quantum Crypto</span>
+                </td>
+                <td>Future-proof encryption layer designed for choice and migration, securing data in transit and at rest.</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Impact & Metrics -->
+    <div class="section">
+        <h2 class="section-title">Business Value & Impact</h2>
+        <div class="metrics-grid">
+            <div class="metric-box">
+                <h2>10x</h2>
+                <p>Faster Financial Analysis<br><span style="font-size:10px; opacity:0.7; text-transform:none;">vs Manual Review</span></p>
+            </div>
+            <div class="metric-box">
+                <h2>100%</h2>
+                <p>Data Privacy Assured<br><span style="font-size:10px; opacity:0.7; text-transform:none;">Data stays within bank boundary</span></p>
+            </div>
+            <div class="metric-box">
+                <h2>2-in-1</h2>
+                <p>Unified Experience<br><span style="font-size:10px; opacity:0.7; text-transform:none;">Grow & Protect wealth together</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <h3>Trust is our real product.</h3>
+        <p>SecureWealth Twin empowers users to grow their wealth intelligently, backed by a rigorous, explainable Zero-Trust security engine.</p>
+    </div>
+</div>
+
+</body>
+</html>
